@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RazTube - Create</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <i class="fas fa-bars menu-icon" id="menuToggle"></i>
+            <a href="index.html" class="logo">
+                <i class="fab fa-youtube"></i>
+                <span>RazTube</span>
+            </a>
+        </div>
+
+        <div class="nav-center">
+            <input type="text" placeholder="Search">
+            <button><i class="fas fa-search"></i></button>
+            <button class="voice-btn"><i class="fas fa-microphone"></i></button>
+        </div>
+
+        <div class="nav-right">
+            <a href="create.html" class="nav-icon" style="color: #fff; text-decoration: none;">
+                <i class="fas fa-video"></i>
+            </a>
+            <i class="fas fa-bell"></i>
+            <img src="https://ui-avatars.com/api/?name=Raz&background=cc0000&color=fff&size=32" alt="avatar">
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="sidebar-item">
+            <i class="fas fa-compass"></i>
+            <span>Explore</span>
+        </div>
+        <div class="sidebar-item">
+            <i class="fas fa-film"></i>
+            <span>Shorts</span>
+        </div>
+        <div class="sidebar-item">
+            <i class="fas fa-play-circle"></i>
+            <span>Subscriptions</span>
+        </div>
+        <hr>
+        <div class="sidebar-item">
+            <i class="fas fa-chevron-down"></i>
+            <span>Show More</span>
+        </div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content" id="mainContent">
+        <div class="page-header">
+            <i class="fas fa-video" style="font-size: 28px; color: #cc0000;"></i>
+            <h1>Create Video</h1>
+        </div>
+
+        <div class="create-container">
+            <div class="create-card">
+                <div class="create-header">
+                    <i class="fas fa-upload" style="font-size: 48px; color: #cc0000;"></i>
+                    <h2>Upload Your Video</h2>
+                    <p>Fill in the details below to create your video</p>
+                </div>
+
+                <form id="createForm" class="create-form">
+                    <!-- Thumbnail Upload -->
+                    <div class="form-group">
+                        <label>Video Thumbnail</label>
+                        <div class="thumbnail-upload" id="thumbnailUpload">
+                            <i class="fas fa-image"></i>
+                            <p>Click to upload thumbnail</p>
+                            <input type="file" id="thumbnailInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <!-- Video Title -->
+                    <div class="form-group">
+                        <label for="videoTitleInput">Video Title</label>
+                        <input type="text" id="videoTitleInput" placeholder="Enter video title..." required>
+                    </div>
+
+                    <!-- Video Description -->
+                    <div class="form-group">
+                        <label for="videoDescriptionInput">Video Description</label>
+                        <textarea id="videoDescriptionInput" rows="4" placeholder="Enter video description..."></textarea>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="videoCategory">Category</label>
+                        <select id="videoCategory">
+                            <option value="gaming">Gaming</option>
+                            <option value="sports">Sports</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="animation">Animation</option>
+                            <option value="lifestyle">Lifestyle</option>
+                            <option value="movies">Movies</option>
+                            <option value="music">Music</option>
+                            <option value="news">News</option>
+                        </select>
+                    </div>
+
+                    <!-- Privacy -->
+                    <div class="form-group">
+                        <label>Privacy Settings</label>
+                        <div class="privacy-options">
+                            <label class="privacy-option">
+                                <input type="radio" name="privacy" value="public" checked>
+                                <i class="fas fa-globe"></i>
+                                <span>Public</span>
+                            </label>
+                            <label class="privacy-option">
+                                <input type="radio" name="privacy" value="unlisted">
+                                <i class="fas fa-link"></i>
+                                <span>Unlisted</span>
+                            </label>
+                            <label class="privacy-option">
+                                <input type="radio" name="privacy" value="private">
+                                <i class="fas fa-lock"></i>
+                                <span>Private</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="create-btn">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Make Video
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success Message (hidden by default) -->
+            <div id="successMessage" class="success-message" style="display: none;">
+                <div class="success-card">
+                    <i class="fas fa-check-circle" style="font-size: 64px; color: #cc0000;"></i>
+                    <h2>🎬 Video Created!</h2>
+                    <p>Your video has been successfully created and is now live on RazTube!</p>
+                    <div class="success-details">
+                        <div><strong>Title:</strong> <span id="successTitle"></span></div>
+                        <div><strong>Category:</strong> <span id="successCategory"></span></div>
+                        <div><strong>Privacy:</strong> <span id="successPrivacy"></span></div>
+                    </div>
+                    <button onclick="createAnother()" class="create-another-btn">
+                        <i class="fas fa-plus"></i> Create Another
+                    </button>
+                    <button onclick="window.location.href='index.html'" class="go-home-btn">
+                        <i class="fas fa-home"></i> Go Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // ===== CREATE PAGE FUNCTIONALITY =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('createForm');
+            const successMessage = document.getElementById('successMessage');
+            const createContainer = document.querySelector('.create-card');
+
+            // Thumbnail upload
+            const thumbnailUpload = document.getElementById('thumbnailUpload');
+            const thumbnailInput = document.getElementById('thumbnailInput');
+
+            if (thumbnailUpload) {
+                thumbnailUpload.addEventListener('click', function() {
+                    thumbnailInput.click();
+                });
+
+                thumbnailInput.addEventListener('change', function(e) {
+                    if (e.target.files && e.target.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            thumbnailUpload.innerHTML = `
+                                <img src="${event.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                            `;
+                            thumbnailUpload.style.padding = '0';
+                            thumbnailUpload.style.background = 'transparent';
+                        };
+                        reader.readAsDataURL(e.target.files[0]);
+                    }
+                });
+            }
+
+            // Form submission
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const title = document.getElementById('videoTitleInput').value.trim();
+                    const description = document.getElementById('videoDescriptionInput').value.trim();
+                    const category = document.getElementById('videoCategory').value;
+                    const privacy = document.querySelector('input[name="privacy"]:checked');
+
+                    if (!title) {
+                        showNotification('❌ Please enter a video title');
+                        return;
+                    }
+
+                    // Show success message
+                    document.getElementById('successTitle').textContent = title;
+                    document.getElementById('successCategory').textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                    document.getElementById('successPrivacy').textContent = privacy ? privacy.value.charAt(0).toUpperCase() + privacy.value.slice(1) : 'Public';
+
+                    form.style.display = 'none';
+                    successMessage.style.display = 'block';
+
+                    // Scroll to top of success message
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+
+                    showNotification('🎬 Video created successfully!');
+                });
+            }
+        });
+
+        // Function to create another video
+        function createAnother() {
+            const form = document.getElementById('createForm');
+            const successMessage = document.getElementById('successMessage');
+            const thumbnailUpload = document.getElementById('thumbnailUpload');
+
+            // Reset form
+            form.reset();
+            form.style.display = 'block';
+            successMessage.style.display = 'none';
+
+            // Reset thumbnail
+            thumbnailUpload.innerHTML = `
+                <i class="fas fa-image"></i>
+                <p>Click to upload thumbnail</p>
+            `;
+            thumbnailUpload.style.padding = '';
+            thumbnailUpload.style.background = '';
+
+            // Scroll to form
+            form.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Make functions globally accessible
+        window.createAnother = createAnother;
+    </script>
+
+    <!-- CSS Styles for Create Page -->
+    <style>
+        .create-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .create-card {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .create-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .create-header h2 {
+            font-size: 24px;
+            margin: 12px 0 4px 0;
+        }
+
+        .create-header p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .create-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #ddd;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 16px;
+            background: #1a1a1a;
+            border: 1px solid #303030;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #cc0000;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group select option {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .thumbnail-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: #1a1a1a;
+            border: 2px dashed #303030;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 180px;
+        }
+
+        .thumbnail-upload:hover {
+            border-color: #cc0000;
+            background: #222;
+        }
+
+        .thumbnail-upload i {
+            font-size: 48px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .thumbnail-upload p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .privacy-options {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .privacy-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: #1a1a1a;
+            border: 1px solid #303030;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+            min-width: 100px;
+            justify-content: center;
+        }
+
+        .privacy-option:hover {
+            border-color: #555;
+        }
+
+        .privacy-option input[type="radio"] {
+            accent-color: #cc0000;
+            cursor: pointer;
+        }
+
+        .privacy-option i {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .privacy-option span {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .create-btn {
+            padding: 14px;
+            background: #cc0000;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .create-btn:hover {
+            background: #ff0000;
+            transform: scale(1.02);
+        }
+
+        /* Success Message */
+        .success-message {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-card {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 16px;
+            padding: 48px 32px;
+            text-align: center;
+        }
+
+        .success-card h2 {
+            font-size: 28px;
+            margin: 16px 0 8px 0;
+        }
+
+        .success-card p {
+            color: #aaa;
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        .success-details {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 16px 24px;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .success-details div {
+            padding: 8px 0;
+            border-bottom: 1px solid #0a0a0a;
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .success-details div:last-child {
+            border-bottom: none;
+        }
+
+        .success-details strong {
+            color: #aaa;
+            margin-right: 8px;
+        }
+
+        .create-another-btn,
+        .go-home-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 4px;
+        }
+
+        .create-another-btn {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .create-another-btn:hover {
+            background: #2a2a2a;
+        }
+
+        .go-home-btn {
+            background: #cc0000;
+            color: #fff;
+        }
+
+        .go-home-btn:hover {
+            background: #ff0000;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .create-card {
+                padding: 20px;
+            }
+            .privacy-options {
+                flex-direction: column;
+            }
+            .privacy-option {
+                justify-content: flex-start;
+            }
+            .success-card {
+                padding: 32px 20px;
+            }
+            .success-details {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</body>
+</html>

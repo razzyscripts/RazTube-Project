@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RazTube</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <i class="fas fa-bars menu-icon" id="menuToggle"></i>
+            <a href="index.html" class="logo">
+                <i class="fab fa-youtube"></i>
+                <span>RazTube</span>
+            </a>
+        </div>
+
+        <div class="nav-center">
+            <input type="text" placeholder="Search">
+            <button><i class="fas fa-search"></i></button>
+            <button class="voice-btn"><i class="fas fa-microphone"></i></button>
+        </div>
+
+        <div class="nav-right">
+            <a href="create.html"><i class="fas fa-video"></i></a>
+            <i class="fas fa-bell"></i>
+            <img src="https://ui-avatars.com/api/?name=Raz&background=cc0000&color=fff&size=32" alt="avatar">
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="sidebar-item">
+            <i class="fas fa-film"></i>
+            <span>Shorts</span>
+        </div>
+        <div class="sidebar-item">
+            <i class="fas fa-play-circle"></i>
+            <span>Subscriptions</span>
+        </div>
+        <hr>
+        <!-- REMOVED: History, Watch Later, Liked Videos -->
+        <!-- They will appear when "Show More" is clicked -->
+        <div class="sidebar-item">
+            <i class="fas fa-chevron-down"></i>
+            <span>Show More</span>
+        </div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content" id="mainContent">
+        <!-- Filter chips -->
+        <div class="chips">
+            <span class="chip active">All</span>
+            <span class="chip">Sports</span>
+            <span class="chip">Gaming</span>
+            <span class="chip">Comedy</span>
+            <span class="chip">Animation</span>
+            <span class="chip">Lifestyle</span>
+            <span class="chip">Movies</span>
+        </div>
+
+        <!-- Video Grid -->
+        <div class="video-grid">
+            <!-- Video 1 - Champions League Goals -->
+            <a href="watch.html?id=NiPCDDNEZa0" class="video-card" data-category="sports">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/NiPCDDNEZa0/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">8:45</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=CL&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>The BEST Champions League Goals Of The 2025/26 Season</h3>
+                        <p class="channel-name">UEFA Champions League</p>
+                        <p class="video-stats">2.2M views • 2 months ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 2 - Spain vs Argentina -->
+            <a href="watch.html?id=IB--1yzW9KM" class="video-card" data-category="sports">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/IB--1yzW9KM/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">8:30</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=WC&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>Spain vs. Argentina | Match Highlights | FIFA World Cup 2026™</h3>
+                        <p class="channel-name">Football Flow™</p>
+                        <p class="video-stats">1.9M views • 4 weeks ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 3 - FC 26 Pro Club Career -->
+            <a href="watch.html?id=vivlnf1DDHg" class="video-card" data-category="gaming">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/vivlnf1DDHg/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">15:20</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=FC&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>FC 26 PRO CLUB RW PLAYER CAREER #1 4K📽 || MY FIRST GAME😲</h3>
+                        <p class="channel-name">DwaNeStaR 2</p>
+                        <p class="video-stats">20K views • 1 week ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 4 - GTA VI Trailer -->
+            <a href="watch.html?id=VQRLujxTm3c" class="video-card" data-category="gaming">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/VQRLujxTm3c/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">1:12</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=R&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>Grand Theft Auto VI Trailer 2</h3>
+                        <p class="channel-name">Rockstar Games</p>
+                        <p class="video-stats">177M views • 1 year ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 5 - FC 26 Defending Tutorial -->
+            <a href="watch.html?id=qs6zAwkRfJw" class="video-card" data-category="gaming">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/qs6zAwkRfJw/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">12:45</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=FC&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>HOW TO DEFEND FC 26 - Complete Defending Tutorial</h3>
+                        <p class="channel-name">FC Pro</p>
+                        <p class="video-stats">533K views • 10 months ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 6 - Spider Man Nigeria -->
+            <a href="watch.html?id=78AWufEUNlE" class="video-card" data-category="comedy">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/78AWufEUNlE/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">5:30</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=SM&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>If Spider Man: Brand New Day was made in Nigeria</h3>
+                        <p class="channel-name">Nigerian Comedy</p>
+                        <p class="video-stats">50K views • 3 days ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 7 - Gordon Ramsay -->
+            <a href="watch.html?id=z5E3xXA_4A0" class="video-card" data-category="comedy">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/z5E3xXA_4A0/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">20:00</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=GR&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>20 Minutes of Gordon Ramsay Being FURIOUS | Hell's Kitchen</h3>
+                        <p class="channel-name">Hell's Kitchen</p>
+                        <p class="video-stats">10M views • 2 years ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 8 - Six Superheroes vs One Girl -->
+            <a href="watch.html?id=VWyv307v8_w" class="video-card" data-category="animation">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/VWyv307v8_w/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">8:15</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=JO&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>SIX SUPERHEROES VS ONE GIRL (JESSICA) || jude oc</h3>
+                        <p class="channel-name">jude oc</p>
+                        <p class="video-stats">321K views • 1 year ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 9 - Jude oc 2025 -->
+            <a href="watch.html?id=I-nQuRCleCY" class="video-card" data-category="animation">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/I-nQuRCleCY/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">10:45</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=JO&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>Jude oc 2025</h3>
+                        <p class="channel-name">jude oc</p>
+                        <p class="video-stats">205K views • 8 months ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 10 - Fix Flat Hair -->
+            <a href="watch.html?id=CUfX9ORAIX4" class="video-card" data-category="lifestyle">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/CUfX9ORAIX4/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">6:20</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=H&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>How to Fix Flat Hair (Men's Guide)</h3>
+                        <p class="channel-name">Style & Grooming</p>
+                        <p class="video-stats">302K views • 6 months ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 11 - Billionaire Lifestyle -->
+            <a href="watch.html?id=Ad9fF-vbEZw" class="video-card" data-category="lifestyle">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/Ad9fF-vbEZw/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">3:45</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=B&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>Billionaire💲Luxury Lifestyle Visualization💰</h3>
+                        <p class="channel-name">Luxury Life</p>
+                        <p class="video-stats">150K views • 2 months ago</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Video 12 - Secondary School -->
+            <a href="watch.html?id=aWAcYEXtew0" class="video-card" data-category="comedy">
+                <div class="thumbnail">
+                    <img src="https://img.youtube.com/vi/aWAcYEXtew0/mqdefault.jpg" alt="thumbnail">
+                    <span class="duration">15:20</span>
+                </div>
+                <div class="video-info">
+                    <img src="https://ui-avatars.com/api/?name=WK&background=cc0000&color=fff&size=32" alt="channel" class="channel-avatar">
+                    <div class="video-details">
+                        <h3>Secondary school 1</h3>
+                        <p class="channel-name">WILLY KANGA</p>
+                        <p class="video-stats">19K views • 4 days ago</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- ===== SHORTS SECTION ===== -->
+        <div class="shorts-section">
+            <div class="shorts-header">
+                <i class="fas fa-film"></i>
+                <h2>Shorts</h2>
+            </div>
+            <div class="shorts-grid">
+                <!-- Short 1 -->
+                <a href="watch.html?id=cz2PTH12Fxk" class="short-card">
+                    <div class="short-thumbnail">
+                        <img src="https://img.youtube.com/vi/cz2PTH12Fxk/mqdefault.jpg" alt="short">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                    <div class="short-info">
+                        <h4>Pepsi Forgot Coke's Secret Ingredient 😂</h4>
+                        <p>2M views • 1 day ago</p>
+                    </div>
+                </a>
+
+                <!-- Short 2 -->
+                <a href="watch.html?id=v9rFh9ObqoU" class="short-card">
+                    <div class="short-thumbnail">
+                        <img src="https://img.youtube.com/vi/v9rFh9ObqoU/mqdefault.jpg" alt="short">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                    <div class="short-info">
+                        <h4>When you want the DualSense TOO bad 🎮☠️</h4>
+                        <p>1.5M views • 2 weeks ago</p>
+                    </div>
+                </a>
+
+                <!-- Short 3 -->
+                <a href="watch.html?id=o1D7FGK_heA" class="short-card">
+                    <div class="short-thumbnail">
+                        <img src="https://img.youtube.com/vi/o1D7FGK_heA/mqdefault.jpg" alt="short">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                    <div class="short-info">
+                        <h4>He Heard A Kid Screaming 😨👦</h4>
+                        <p>936K views • 3 weeks ago</p>
+                    </div>
+                </a>
+
+                <!-- Short 4 -->
+                <a href="watch.html?id=zxGAVbprKb0" class="short-card">
+                    <div class="short-thumbnail">
+                        <img src="https://img.youtube.com/vi/zxGAVbprKb0/mqdefault.jpg" alt="short">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                    <div class="short-info">
+                        <h4>Kai Cenat Wasn't Expecting Ray's Friend To Say That 😂</h4>
+                        <p>148K views • 1 day ago</p>
+                    </div>
+                </a>
+
+                <!-- Short 5 -->
+                <a href="watch.html?id=s1dWPWS_5kk" class="short-card">
+                    <div class="short-thumbnail">
+                        <img src="https://img.youtube.com/vi/s1dWPWS_5kk/mqdefault.jpg" alt="short">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                    <div class="short-info">
+                        <h4>Rakai Always Wearing Double Durags 😂</h4>
+                        <p>1.8M views • 2 months ago</p>
+                    </div>
+                </a>
+
+                <!-- Short 6 -->
+                <a href="watch.html?id=wFVJITVo5Q8" class="short-card">
+                    <div class="short-thumbnail">
+                        <img src="https://img.youtube.com/vi/wFVJITVo5Q8/mqdefault.jpg" alt="short">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                    <div class="short-info">
+                        <h4>Kaleel & Madi Stand Up For Rakai ❤️🩹👀</h4>
+                        <p>2.1M views • 4 months ago</p>
+                    </div>
+                </a>
+
+                <!-- Short 7 -->
+                <a href="watch.html?id=eZ_UY1RHdac" class="short-card">
+                    <div class="short-thumbnail">
+                        <img src="https://img.youtube.com/vi/eZ_UY1RHdac/mqdefault.jpg" alt="short">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                    <div class="short-info">
+                        <h4>This is why we'll never lose weight 🍕 #couplecomedy</h4>
+                        <p>1.2M views • 6 months ago</p>
+                    </div>
+                </a>
+
+                <!-- Short 8 -->
+                <a href="watch.html?id=_Nc_i7QuOP0" class="short-card">
+                    <div class="short-thumbnail">
+                        <img src="https://img.youtube.com/vi/_Nc_i7QuOP0/mqdefault.jpg" alt="short">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                    <div class="short-info">
+                        <h4>The ref is having a hard time 💀 #basketball</h4>
+                        <p>8.4M views • 1 month ago</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

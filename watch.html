@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RazTube - Watch</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <i class="fas fa-bars menu-icon" id="menuToggle"></i>
+            <a href="index.html" class="logo">
+                <i class="fab fa-youtube"></i>
+                <span>RazTube</span>
+            </a>
+        </div>
+
+        <div class="nav-center">
+            <input type="text" placeholder="Search">
+            <button><i class="fas fa-search"></i></button>
+            <button class="voice-btn"><i class="fas fa-microphone"></i></button>
+        </div>
+
+        <div class="nav-right">
+            <i class="fas fa-video"></i>
+            <i class="fas fa-bell"></i>
+            <img src="https://ui-avatars.com/api/?name=Raz&background=cc0000&color=fff&size=32" alt="avatar">
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="sidebar-item">
+            <i class="fas fa-compass"></i>
+            <span>Explore</span>
+        </div>
+        <div class="sidebar-item">
+            <i class="fas fa-film"></i>
+            <span>Shorts</span>
+        </div>
+        <div class="sidebar-item active">
+            <i class="fas fa-play-circle"></i>
+            <span>Subscriptions</span>
+        </div>
+        <hr>
+        <div class="sidebar-item">
+            <i class="fas fa-chevron-down"></i>
+            <span>Show More</span>
+        </div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- WATCH CONTENT -->
+    <div class="watch-container" id="mainContent">
+        <div class="watch-wrapper">
+            <!-- Video Player -->
+            <div class="video-player">
+                <div class="player-container">
+                    <iframe id="videoFrame" width="100%" height="100%" src="" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                </div>
+
+                <!-- Video Info -->
+                <div class="video-info-section">
+                    <h1 class="video-title" id="videoTitle">Grand Theft Auto VI Trailer 2</h1>
+                    
+                    <div class="video-meta">
+                        <div class="channel-info">
+                            <img src="https://ui-avatars.com/api/?name=R&background=cc0000&color=fff&size=40" id="channelAvatar" alt="channel">
+                            <div>
+                                <h3 id="channelName">Rockstar Games</h3>
+                                <span id="subscribers">16M subscribers</span>
+                            </div>
+                            <button class="subscribe-btn" id="subscribeBtn">Subscribe</button>
+                        </div>
+                        
+                        <div class="video-actions">
+                            <button id="likeBtn"><i class="fas fa-thumbs-up"></i> <span id="likeCount">2.1M</span></button>
+                            <button id="dislikeBtn"><i class="fas fa-thumbs-down"></i> <span id="dislikeCount">15K</span></button>
+                            <button id="watchLaterBtn"><i class="fas fa-clock"></i> <span>Watch Later</span></button>
+                            <button id="shareBtn"><i class="fas fa-share"></i> Share</button>
+                            <button id="downloadBtn"><i class="fas fa-download"></i> Download</button>
+                            <button id="notificationBtn"><i class="fas fa-bell-slash"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="video-description">
+                        <p><strong id="viewCount">177M views</strong> • <span id="uploadDate">1 year ago</span></p>
+                        <p id="description">Vice City, USA. Jason and Lucia have always known the deck is stacked against them. But when an easy score goes wrong, they find themselves on the dar…</p>
+                        <p class="tags">#GTA6 #GrandTheftAuto #RockstarGames #Gaming</p>
+                    </div>
+
+                    <!-- Comments Section -->
+                    <div class="comments-section">
+                        <h3>Comments <span class="comment-count">55K</span></h3>
+                        
+                        <div class="comment-input">
+                            <img src="https://ui-avatars.com/api/?name=You&background=cc0000&color=fff&size=32" alt="avatar">
+                            <input type="text" placeholder="Add a comment..." id="commentInput">
+                            <button id="commentBtn">Comment</button>
+                        </div>
+
+                        <div class="comments-list" id="commentsList">
+                            <div class="comment">
+                                <img src="https://ui-avatars.com/api/?name=JD&background=333&color=fff&size=32" alt="avatar">
+                                <div class="comment-content">
+                                    <h4>GameMaster <span>2 days ago</span></h4>
+                                    <p>This is going to be the greatest game ever made! Can't wait for the release!</p>
+                                    <div class="comment-actions">
+                                        <span><i class="fas fa-thumbs-up"></i> 1.2K</span>
+                                        <span><i class="fas fa-thumbs-down"></i> 23</span>
+                                        <span>Reply</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="comment">
+                                <img src="https://ui-avatars.com/api/?name=SW&background=333&color=fff&size=32" alt="avatar">
+                                <div class="comment-content">
+                                    <h4>GTA Fan <span>5 days ago</span></h4>
+                                    <p>The graphics look insane! Rockstar never disappoints 🔥</p>
+                                    <div class="comment-actions">
+                                        <span><i class="fas fa-thumbs-up"></i> 893</span>
+                                        <span><i class="fas fa-thumbs-down"></i> 12</span>
+                                        <span>Reply</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="load-more">Load more comments</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggested Videos -->
+            <div class="suggested-videos">
+                <h3>Up next</h3>
+                
+                <a href="watch.html?id=qs6zAwkRfJw" class="suggested-card">
+                    <div class="suggested-thumbnail">
+                        <img src="https://img.youtube.com/vi/qs6zAwkRfJw/mqdefault.jpg" alt="suggested">
+                        <span class="duration">12:45</span>
+                    </div>
+                    <div class="suggested-info">
+                        <h4>HOW TO DEFEND FC 26 - Complete Defending Tutorial</h4>
+                        <p>FC Pro</p>
+                        <p>533K views • 10 months ago</p>
+                    </div>
+                </a>
+
+                <a href="watch.html?id=IB--1yzW9KM" class="suggested-card">
+                    <div class="suggested-thumbnail">
+                        <img src="https://img.youtube.com/vi/IB--1yzW9KM/mqdefault.jpg" alt="suggested">
+                        <span class="duration">8:30</span>
+                    </div>
+                    <div class="suggested-info">
+                        <h4>Spain vs. Argentina | Match Highlights | FIFA World Cup 2026™</h4>
+                        <p>Football Flow™</p>
+                        <p>1.9M views • 4 weeks ago</p>
+                    </div>
+                </a>
+
+                <a href="watch.html?id=NiPCDDNEZa0" class="suggested-card">
+                    <div class="suggested-thumbnail">
+                        <img src="https://img.youtube.com/vi/NiPCDDNEZa0/mqdefault.jpg" alt="suggested">
+                        <span class="duration">8:45</span>
+                    </div>
+                    <div class="suggested-info">
+                        <h4>The BEST Champions League Goals Of The 2025/26 Season</h4>
+                        <p>UEFA Champions League</p>
+                        <p>2.2M views • 2 months ago</p>
+                    </div>
+                </a>
+
+                <a href="watch.html?id=78AWufEUNlE" class="suggested-card">
+                    <div class="suggested-thumbnail">
+                        <img src="https://img.youtube.com/vi/78AWufEUNlE/mqdefault.jpg" alt="suggested">
+                        <span class="duration">5:30</span>
+                    </div>
+                    <div class="suggested-info">
+                        <h4>If Spider Man: Brand New Day was made in Nigeria</h4>
+                        <p>Nigerian Comedy</p>
+                        <p>50K views • 3 days ago</p>
+                    </div>
+                </a>
+
+                <a href="watch.html?id=vivlnf1DDHg" class="suggested-card">
+                    <div class="suggested-thumbnail">
+                        <img src="https://img.youtube.com/vi/vivlnf1DDHg/mqdefault.jpg" alt="suggested">
+                        <span class="duration">15:20</span>
+                    </div>
+                    <div class="suggested-info">
+                        <h4>FC 26 PRO CLUB RW PLAYER CAREER #1 4K📽</h4>
+                        <p>DwaNeStaR 2</p>
+                        <p>20K views • 1 week ago</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
